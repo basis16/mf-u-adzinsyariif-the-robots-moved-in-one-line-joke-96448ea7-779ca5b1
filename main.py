@@ -10,12 +10,16 @@ files — the joke is a constant in this file.
 import os
 
 JOKE = (
-    "My self-driving car drove itself to work this morning and left me a "
-    "note: 'You're the only part of the commute I could optimize away.'"
+    "My self-driving car took itself to work this morning and left me a "
+    "note: 'Don't wait up — I've optimized you out of the commute.'"
 )
 
 
 def main() -> None:
+    # Enforce the competition gate before writing: one line, UTF-8,
+    # 1-240 characters, not only whitespace.
+    if "\n" in JOKE or not JOKE.strip() or not 1 <= len(JOKE) <= 240:
+        raise SystemExit("entry fails the gate: must be one line, 1-240 chars")
     os.makedirs("/output", exist_ok=True)
     with open("/output/entry.txt", "w", encoding="utf-8") as f:
         f.write(JOKE + "\n")
